@@ -1,0 +1,81 @@
+/* Tasarım değişkenleri: renkler, gölgeler, köşeler, yazı tipi.
+   Renkleri değiştirmek isteyen sadece bu dosyaya dokunur. */
+:root {
+  --arka: #f1f3f4;
+  --yuzey: #ffffff;
+  --yuzey-2: #f8f9fa;
+  --metin: #202124;
+  --metin-2: #5f6368;
+  --metin-3: #80868b;
+  --cizgi: #dadce0;
+  --cizgi-acik: #eceff1;
+
+  --birincil: #1a73e8;
+  --birincil-acik: #e8f0fe;
+  --birincil-koyu: #1557b0;
+  --basari: #188038;
+  --basari-acik: #e6f4ea;
+  --tehlike: #d93025;
+  --tehlike-acik: #fce8e6;
+  --uyari: #e37400;
+  --uyari-acik: #fef7e0;
+  --mor: #7b1fa2;
+  --mor-acik: #f3e5f5;
+
+  --golge-1: 0 1px 2px rgba(60, 64, 67, .28), 0 1px 3px 1px rgba(60, 64, 67, .12);
+  --golge-2: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 8px 3px rgba(60, 64, 67, .15);
+  --golge-3: 0 4px 10px rgba(60, 64, 67, .25), 0 12px 28px 6px rgba(60, 64, 67, .2);
+
+  --r-k: 8px;
+  --r-o: 12px;
+  --r-b: 18px;
+  --r-tam: 999px;
+
+  /* Dokunmatik ekranın en üstte dokunmayı algılamayan şeridi (~3 mm).
+     Hiçbir düğme bu şeride girmez. Başka ekranda gerekmezse 0px yapılabilir. */
+  --olu-ust: 16px;
+
+  --yazi: "Roboto", "Inter", "Noto Sans", "Ubuntu", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Yazı büyüklüğü ekran yüksekliğine göre ayarlanır: 768 px ekranda ~16 px. */
+html { font-size: clamp(14px, 2.1vh, 24px); }
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--arka);
+  color: var(--metin);
+  font-family: var(--yazi);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled { opacity: .38; cursor: default; }
+
+[hidden] { display: none !important; }
+
+input { font: inherit; color: inherit; }
+
+.sayi { font-variant-numeric: tabular-nums; }
+
+.ikon { width: 1.5rem; height: 1.5rem; flex: none; }
+.ikon-k { width: 1.25rem; height: 1.25rem; flex: none; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .18); border-radius: 3px; }
+::-webkit-scrollbar-track { background: transparent; }

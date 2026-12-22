@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Yildsam Esnaf ERP",
+  "version": "0.3.0",
+  "identifier": "org.dukkan.kasa",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Yıldsam Esnaf ERP",
+        "width": 1024,
+        "height": 768,
+        "fullscreen": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb"
+    ],
+    "icon": [
+      "icons/icon.png"
+    ],
+    "publisher": "Yıldsam Teknoloji",
+    "category": "Finance",
+    "shortDescription": "Dokunmatik kasa ve stok programı",
+    "linux": {
+      "deb": {
+        "section": "misc",
+        "desktopTemplate": "paket/masaustu.desktop",
+        "depends": [
+          "pkexec"
+        ],
+        "replaces": [
+          "dukkan"
+        ],
+        "conflicts": [
+          "dukkan"
+        ],
+        "provides": [
+          "dukkan"
+        ],
+        "files": {
+          "/usr/lib/udev/rules.d/70-yildsam-esnaf-erp.rules": "paket/70-yildsam-esnaf-erp.rules",
+          "/usr/share/polkit-1/actions/com.yildsam.esnaf-erp.guncelle.policy": "paket/guncelleme.policy"
+        },
+        "postInstallScript": "paket/kurulum-sonrasi.sh"
+      }
+    },
+    "copyright": "Yıldsam Teknoloji",
+    "license": "LicenseRef-PolyForm-Internal-Use-1.0.0",
+    "longDescription": "Küçük dükkânlar için dokunmatik kasa, stok, terazi ve veresiye programı."
+  },
+  "mainBinaryName": "yildsam-esnaf-erp"
+}

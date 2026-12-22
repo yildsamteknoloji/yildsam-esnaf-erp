@@ -1,0 +1,2 @@
+# Yıldsam Esnaf ERP: ekranda oturumu açık olan kullanıcı, terazinin bağlı olduğu seri portu kullanabilsin.
+SUBSYSTEM=="tty", KERNEL=="ttyS[0-9]*|ttyUSB[0-9]*|ttyACM[0-9]*", TAG+="uaccess"

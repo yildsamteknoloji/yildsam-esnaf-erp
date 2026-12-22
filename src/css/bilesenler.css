@@ -1,0 +1,168 @@
+/* Ortak bileşenler: düğmeler, pencere, klavye, sayı tuşları, bildirim. */
+
+/* ---- Düğmeler ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: var(--r-tam);
+  font-weight: 500;
+  transition: background-color .12s, transform .08s;
+}
+.btn:active:not(:disabled) { transform: scale(.97); }
+.btn-dolu { background: var(--birincil); color: #fff; }
+.btn-dolu:active:not(:disabled) { background: var(--birincil-koyu); }
+.btn-yesil { background: var(--basari); color: #fff; }
+.btn-kirmizi { background: var(--tehlike); color: #fff; }
+.btn-ton { background: var(--birincil-acik); color: var(--birincil-koyu); }
+.btn-cerceve { border: 1px solid var(--cizgi); color: var(--birincil); background: var(--yuzey); }
+.btn-metin { color: var(--birincil); padding: 0 .75rem; }
+.btn-metin.tehlike { color: var(--tehlike); }
+
+.ikon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--r-tam);
+  color: var(--metin-2);
+  transition: background-color .12s;
+}
+.ikon-btn:active:not(:disabled) { background: rgba(60, 64, 67, .12); }
+
+/* ---- Pencere (modal) ---- */
+.perde {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding-top: var(--olu-ust); /* pencereler dokunulmayan üst şeride taşmaz */
+  background: rgba(32, 33, 36, .45);
+  animation: belir .15s ease-out;
+}
+.pencere {
+  display: flex;
+  flex-direction: column;
+  max-width: 94vw;
+  max-height: calc(100vh - var(--olu-ust) - var(--klavye-h, 0px) - 1.5rem);
+  background: var(--yuzey);
+  border-radius: 28px;
+  box-shadow: var(--golge-3);
+  overflow: hidden;
+  animation: yuksel .18s ease-out;
+}
+.pencere-baslik {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1.25rem 1.5rem .5rem;
+}
+.pencere-baslik h2 { flex: 1; margin: 0; font-size: 1.4rem; font-weight: 500; }
+.pencere-icerik { padding: .5rem 1.5rem; overflow: auto; min-height: 0; }
+.pencere-alt {
+  display: flex;
+  justify-content: flex-end;
+  gap: .5rem;
+  padding: 1rem 1.5rem 1.25rem;
+}
+.pencere-alt .btn { min-height: 3.5rem; padding: 0 1.5rem; font-size: 1.05rem; }
+.pencere-alt .btn:last-child:not(.btn-metin) { min-width: 9rem; }
+
+@keyframes belir { from { opacity: 0; } }
+@keyframes yuksel { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+
+/* ---- Sayı tuşları ---- */
+.sayi-tuslari {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+}
+.sayi-tuslari button {
+  height: 3.6rem;
+  border-radius: var(--r-o);
+  background: var(--yuzey-2);
+  border: 1px solid var(--cizgi-acik);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.sayi-tuslari button:active { background: var(--birincil-acik); }
+.sayi-tuslari .sil { color: var(--tehlike); }
+
+/* ---- Ekran klavyesi ---- */
+.klavye {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55; /* pencerelerin de üstünde */
+  padding: .5rem .5rem .75rem;
+  background: #e8eaed;
+  box-shadow: 0 -2px 10px rgba(60, 64, 67, .2);
+  animation: alttan .16s ease-out;
+}
+.klavye-satir { display: flex; gap: .35rem; margin-top: .35rem; }
+.klavye button {
+  flex: 1;
+  height: 3.2rem;
+  border-radius: var(--r-k);
+  background: var(--yuzey);
+  box-shadow: 0 1px 0 rgba(60, 64, 67, .25);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+.klavye button:active { background: var(--birincil-acik); }
+.klavye .genis { flex: 1.6; }
+.klavye .bosluk { flex: 6; }
+.klavye .islem { background: #d2d5d9; font-size: 1rem; }
+.klavye .tamam { background: var(--birincil); color: #fff; }
+@keyframes alttan { from { transform: translateY(100%); } }
+
+/* Sayı klavyesi: fiyat ve miktar alanları için */
+.klavye.sayisal { padding: .5rem .75rem .75rem; }
+.sayi-klavye-govde { display: flex; gap: .5rem; max-width: 34rem; margin: 0 auto; }
+.sayi-klavye-tuslar { flex: 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.sayi-klavye-yan { flex: 1; display: grid; grid-template-rows: 1fr 1fr 2fr; gap: .4rem; }
+.klavye.sayisal button { height: auto; min-height: 3.1rem; font-size: 1.4rem; }
+.klavye.sayisal .sayi-klavye-yan button { font-size: 1rem; }
+
+/* Klavye açıkken pencere onun üstünde kalır */
+body.klavye-acik .perde { padding-bottom: var(--klavye-h, 0px); }
+
+/* ---- Bildirim (snackbar) ---- */
+.bildirim {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  max-width: 90vw;
+  padding: .9rem 1.25rem;
+  border-radius: var(--r-k);
+  background: #323232;
+  color: #fff;
+  box-shadow: var(--golge-2);
+  transform: translateX(-50%);
+  animation: bildirim-gel .2s ease-out;
+}
+.bildirim.hata { background: var(--tehlike); }
+@keyframes bildirim-gel { from { opacity: 0; transform: translate(-50%, 12px); } }
+
+/* ---- Çip ---- */
+.cip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--r-tam);
+  border: 1px solid var(--cizgi);
+  background: var(--yuzey);
+  font-weight: 500;
+  white-space: nowrap;
+}
